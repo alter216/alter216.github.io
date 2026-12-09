@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content'
+import BlogCard from '../../components/BlogCard.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { SITE_TITLE } from '../../consts'
+
+const posts = (await getCollection('blogs')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+)
+---
+
+<BaseLayout
+	title={`Events | ${SITE_TITLE}`}
+	description={`Events from the ${SITE_TITLE}.`}
+>
+	<main class="app-container pt-32 pb-24">
+		<h1 class="text-5xl font-medium tracking-tight">Events</h1>
+		{
+			posts.length ? (
+				<ul class="posts-grid-container mt-8">
+					{posts.map((post) => (
+						<li>
+							<BlogCard post={post} />
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="mt-6 text-lg">No events have been announced yet.</p>
+			)
+		}
+	</main>
+</BaseLayout>

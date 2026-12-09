@@ -1,13 +1,17 @@
 ---
-import { SITE } from "@/siteConfig";
-import ThemeToggle from "@/components/ThemeToggle.astro";
-
-const year = new Date().getFullYear();
+import { SITE_BASE, SITE_TITLE, WebsiteLinks } from '../consts'
 ---
 
-<footer
-  class="mx-auto flex w-full flex-col items-start gap-6 pt-16 pb-24 sm:flex-row sm:items-center sm:justify-between sm:gap-8"
->
-  <ThemeToggle />
-  <span class="prose mt-2 block">{year} {SITE.author}</span>
+<footer>
+	<div class="app-container border-t border-foreground/20 py-8">
+		<nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-3">
+			{
+				WebsiteLinks.map((link) => (
+					<a href={`${SITE_BASE}/${link.url}`}>{link.name}</a>
+				))
+			}
+			<a href={`${SITE_BASE}/rss.xml`}>RSS</a>
+		</nav>
+		<p class="mt-5 text-sm">&copy; {new Date().getFullYear()} {SITE_TITLE}</p>
+	</div>
 </footer>

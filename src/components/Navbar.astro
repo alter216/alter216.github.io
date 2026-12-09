@@ -1,0 +1,81 @@
+---
+import NavbarLink from './NavbarLink.astro'
+import { Icon } from 'astro-icon/components'
+import { SITE_BASE, SITE_TITLE, WebsiteLinks } from '../consts'
+---
+
+<header class="fixed top-0 w-full z-40 bg-background">
+	<nav class="">
+		<div class="app-container flex justify-between items-center gap-4 py-5">
+			<a
+				href={`${SITE_BASE}/`}
+				class="font-title text-lg leading-tight font-medium"
+			>
+				{SITE_TITLE}
+			</a>
+			<div class="gap-5 hidden lg:flex items-center">
+				{
+					WebsiteLinks.map((link) => (
+						<NavbarLink
+							class="whitespace-nowrap"
+							href={`${SITE_BASE}/${link.url}`}
+							target={link.url.charAt(0) === 'h' ? '_blank' : '_self'}
+						>
+							{link.name}
+						</NavbarLink>
+					))
+				}
+			</div>
+			<button
+				class="lg:hidden shrink-0 cursor-pointer"
+				id="nav-open-btn"
+				aria-label="Open navigation menu"
+				title="Open navigation menu"
+			>
+				<Icon aria-hidden name="mdi:menu" size={32} />
+			</button>
+
+			<!-- Mobile nav -->
+			<div
+				class="invisible translate-x-full lg:hidden fixed top-0 right-0 bg-background h-dvh w-5/6 overflow-y-auto px-8 py-6 transition-transform z-40 border-l-[1px] border-background"
+				id="mobile-menu"
+			>
+				<button
+					id="nav-close-btn"
+					class="ml-auto block cursor-pointer"
+					aria-label="Close navigation menu"
+					title="Close navigation menu"
+				>
+					<Icon aria-hidden name="mdi:close" size={32} />
+				</button>
+				<div class="flex flex-col items-start gap-5 pt-10">
+					{
+						WebsiteLinks.map((link) => (
+							<NavbarLink
+								class="text-3xl font-light"
+								href={`${SITE_BASE}/${link.url}`}
+							>
+								{link.name}
+							</NavbarLink>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</nav>
+
+	<script>
+		function toggleNav() {
+			document
+				.querySelector('#mobile-menu')
+				?.classList.toggle('mobile-nav-open')
+		}
+
+		document
+			.querySelector('#nav-open-btn')
+			?.addEventListener('click', toggleNav)
+		document
+			.querySelector('#nav-close-btn')
+			?.addEventListener('click', toggleNav)
+	</script>
+</header>

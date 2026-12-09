@@ -1,17 +1,25 @@
-import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
-import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from 'astro/config'
+import { unified } from '@astrojs/markdown-remark'
+import tailwindcss from '@tailwindcss/vite'
+import mdx from '@astrojs/mdx'
+import sitemap from '@astrojs/sitemap'
+import icon from 'astro-icon'
+import rehypeFigureTitle from 'rehype-figure-title'
+import { rehypeAccessibleEmojis } from 'rehype-accessible-emojis'
+import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs'
+import { remarkModifiedTime } from './src/plugins/remark-modified-time.mjs'
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [sitemap()],
-  markdown: {
-    shikiConfig: {
-      theme: "dark-plus",
-    },
-  },
-  site: "https://alter216.github.io",
-  vite: {
-    plugins: [tailwindcss()],
-  },
-});
+	site: 'https://alter216.github.io',
+	integrations: [mdx(), sitemap(), icon()],
+	markdown: {
+		processor: unified({
+			remarkPlugins: [remarkReadingTime, remarkModifiedTime],
+			rehypePlugins: [rehypeFigureTitle, rehypeAccessibleEmojis],
+		}),
+	},
+	vite: {
+		plugins: [tailwindcss()],
+	},
+})
