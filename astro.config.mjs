@@ -12,6 +12,7 @@ import { remarkModifiedTime } from './src/plugins/remark-modified-time.mjs'
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://alter216.github.io',
+	logger: { entrypoint: './src/lib/astro-logger.mjs' },
 	integrations: [mdx(), sitemap(), icon()],
 	markdown: {
 		processor: unified({

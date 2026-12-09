@@ -1,20 +1,99 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
+import ContentPage from '../layouts/ContentPage.astro'
 import { SITE_TITLE } from '../consts'
 ---
 
-<BaseLayout
-	title={`About | ${SITE_TITLE}`}
-	description={`About the ${SITE_TITLE}.`}
+<ContentPage
+	title="About"
+	description={`Learn about the mission, teaching model, and courses of the ${SITE_TITLE}.`}
 >
-	<main class="app-container pt-32 pb-24">
-		<h1 class="text-5xl font-medium tracking-tight">About</h1>
-		<p class="mt-6 max-w-xl text-lg">Club information is forthcoming.</p>
-		<section id="courses" class="mt-12 max-w-xl">
-			<h2 class="text-3xl font-medium">Courses</h2>
-			<p class="mt-4 text-lg">
-				Course descriptions and schedules will be posted here.
-			</p>
-		</section>
-	</main>
-</BaseLayout>
+	<div class="space-y-5">
+		<p>
+			Jails are not meant for long-term stays. They lack programming, outdoor
+			spaces, adequate healthcare, and other infrastructure necessary to care
+			for people over an extended time. Yet, for local California jails like the
+			ones where The Stanford Jail &amp; Prison Education Program (SJPEP) hold
+			classes, incarcerated folks are staying longer and longer. Many stay 10+
+			years in jails designed for short-term stays.
+		</p>
+		<p>
+			The mission of SJPEP is to address a local need by filling the educational
+			programming gap in jails in the Bay Area. Founded in 2011, SJPEP has
+			reached more than 600 incarcerated students across San Francisco and San
+			Mateo county jails and provided volunteer positions for almost 200
+			graduate instructors from over 30 academic disciplines across Stanford
+			University.
+		</p>
+		<p>
+			Our courses are custom-designed each term by a multidisciplinary group of
+			Stanford instructors and centered around a co-learning model, in which
+			Stanford instructors alternate leading the classes and, when not teaching,
+			they learn along with the other students. This fosters a sense of
+			community and co-creation of the courses in real time, connecting Stanford
+			and incarcerated students as they learn together. This pedagogical
+			approach, centering equity, was awarded a 2024 grant from Stanford's
+			Center for Teaching and Learning.
+		</p>
+		<p>
+			Students in SJPEP courses publish poetry, zines, and other collaborative
+			showcases exploring the intersection of art and justice. We also
+			prioritize reaching fluent Spanish speakers at Stanford and within the
+			carceral system and lead courses taught primarily or exclusively in
+			Spanish. Because a large proportion of the incarcerated people within
+			California jails are Spanish speakers, this addresses an additional need
+			by removing language barriers that may otherwise prevent or limit access
+			to programming. Because students can often use participation in our
+			courses towards time credits that support early release from jail, this
+			also creates more equitable access to opportunities for students to work
+			towards their own release.
+		</p>
+		<p>
+			With the expansion of our leadership team in 2023, we have been able to
+			pursue additional opportunities to support students preparing for their
+			life after release, and embrace our students' thriving outside of the
+			classroom and the jail. We bring back formerly-incarcerated students to
+			instruct incoming Stanford graduate instructors in the program, among
+			other such opportunities.
+		</p>
+	</div>
+
+	<section id="courses" class="mt-12 space-y-5">
+		<h2 class="text-3xl font-medium">Courses</h2>
+		<p>
+			Our courses bring together Stanford instructors from a range of
+			backgrounds and academic disciplines, including education, sociology,
+			physics, Latin American studies, international policy, neurobiology,
+			community health, comparative literature, and more.
+		</p>
+		<p>
+			SJPEP courses operate in one of three styles: seminars, book clubs, and
+			creativity-centered.
+		</p>
+		<p>
+			The seminar courses, with titles like “Humans and Earth” and “Myths and
+			Misconceptions”, are discussion-based and cover topics as diverse as
+			gentrification, scientific error, and gender as a construct.
+		</p>
+		<p>
+			Our book clubs employ novels, such as All About Love by bell hooks, The
+			Little Prince by Antoine de Saint-Exuperéy, and El llano en llamas by Juan
+			Rulfo, as jumping off points to explore the role of love in modern
+			society, family as a social construct, and borders as sociocultural
+			phenomena.
+		</p>
+		<p>
+			Finally, creativity-based courses use artistic pursuits to explore themes
+			as diverse as identity construction, the relationship between neuroscience
+			and art, and urban planning. In creativity-based courses, students have
+			the opportunity to create artworks which may be shared with their families
+			and the broader community.
+		</p>
+		<p>
+			<a
+				class="underline underline-offset-4"
+				href="https://sjpep.weebly.com/uploads/1/4/8/0/148038324/course_overview.pdf"
+				>View the course overview (PDF)</a
+			>
+		</p>
+	</section>
+</ContentPage>

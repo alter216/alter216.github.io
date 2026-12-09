@@ -1,8 +1,24 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro'
 import { SITE_TITLE } from '../consts'
+
+const email = 'sjpep.comms@gmail.com'
 ---
 
-<ContentPage title="Contact" description={`Contact the ${SITE_TITLE}.`}>
-	<p>Contact details will be posted here.</p>
+<ContentPage
+	title="Contact"
+	description={`Get in touch with the ${SITE_TITLE}.`}
+>
+	<p>
+		Email us at <a class="underline underline-offset-4" href={`mailto:${email}`}
+			>{email}</a
+		>.
+	</p>
+	<p class="mt-4">
+		Follow SJPEP on Instagram at
+		<a
+			class="underline underline-offset-4"
+			href="https://www.instagram.com/sjpep_/">@sjpep_</a
+		>.
+	</p>
 </ContentPage>

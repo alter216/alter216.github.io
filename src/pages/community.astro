@@ -1,13 +1,153 @@
 ---
+import { Image } from 'astro:assets'
 import ContentPage from '../layouts/ContentPage.astro'
 import { SITE_TITLE } from '../consts'
+import sarahBrayne from '../assets/community/sarah-brayne.png'
+import leroneMartin from '../assets/community/lerone-martin.png'
+import carlieWareHorne from '../assets/community/carlie-ware-horne.png'
+import maddieAnderson from '../assets/community/maddie-anderson.png'
+import jenCo from '../assets/community/jen-co.png'
+import hyeJeeKim from '../assets/community/hye-jee-kim.jpeg'
+import tanajiaMoyeGreen from '../assets/community/tanajia-moye-green.jpeg'
+import guglielmoPanelli from '../assets/community/guglielmo-panelli.png'
+import jazdilPoupartFeliciano from '../assets/community/jazdil-poupart-feliciano.jpeg'
+import emilyRussell from '../assets/community/emily-russell.png'
+import madisonZickgrafBurke from '../assets/community/madison-zickgraf-burke.jpeg'
+
+const roster = [
+	{
+		heading: 'Faculty Sponsors',
+		people: [
+			{
+				name: 'Sarah Brayne',
+				photo: sarahBrayne,
+				details: [
+					'Associate Professor of Sociology, Stanford University',
+					'Former Associate Professor of Sociology, University of Texas at Austin',
+					'Founding Director, Texas Prison Education Initiative',
+				],
+			},
+			{
+				name: 'Lerone A. Martin',
+				photo: leroneMartin,
+				details: [
+					'Martin Luther King, Jr. Centennial Professor in Religious Studies',
+					'Director, Martin Luther King, Jr. Research and Education Institute, Stanford University',
+				],
+			},
+			{
+				name: 'Carlie Ware Horne',
+				photo: carlieWareHorne,
+				details: [
+					'Clinical Supervising Attorney, Criminal Defense Clinic, Stanford Law School',
+				],
+			},
+		],
+	},
+	{
+		heading: 'Graduate Student Leadership Team',
+		people: [
+			{
+				name: 'Maddie Anderson',
+				photo: maddieAnderson,
+				details: [
+					'Ph.D. candidate in Sociology',
+					'Funding and Outreach chairperson',
+				],
+			},
+			{
+				name: 'Jen Co',
+				photo: jenCo,
+				details: [
+					'Ph.D. student in Chemical Biology',
+					'Recruitment and Student Relations chairperson',
+				],
+			},
+			{
+				name: 'Hye Jee Kim',
+				photo: hyeJeeKim,
+				details: [
+					'Ph.D. candidate in Sociology',
+					'Recruitment and Student Relations chairperson',
+				],
+			},
+			{
+				name: 'Tanajia Moye-Green',
+				photo: tanajiaMoyeGreen,
+				details: ['Ph.D. student in Sociology', 'County Jail Coordinator'],
+			},
+			{
+				name: 'Guglielmo Panelli',
+				photo: guglielmoPanelli,
+				details: [
+					'Ph.D. candidate in Physics',
+					'Jail Administration and Liaison chairperson',
+				],
+			},
+			{
+				name: 'Jazdil Poupart-Feliciano',
+				photo: jazdilPoupartFeliciano,
+				details: [
+					'Ph.D. student in Education',
+					'Recruitment and Pedagogy chairperson',
+				],
+			},
+			{
+				name: 'Emily Russell',
+				photo: emilyRussell,
+				details: [
+					'Ph.D. candidate in Political Science',
+					'Community Building and Pedagogy chairperson',
+				],
+			},
+			{
+				name: 'Madison Zickgraf Burke',
+				photo: madisonZickgrafBurke,
+				details: [
+					'Ph.D. student in English',
+					'Teaching and Pedagogy chairperson',
+				],
+			},
+		],
+	},
+]
 ---
 
 <ContentPage
 	title="Community"
-	description={`The community behind the ${SITE_TITLE}.`}
+	description={`Meet the faculty sponsors and graduate student leaders of the ${SITE_TITLE}.`}
 >
-	<p>
-		Information about our community and ways to participate will be posted here.
+	<p>2025–2026 academic year</p>
+
+	{
+		roster.map(({ heading, people }) => (
+			<section class="mt-10">
+				<h2 class="text-3xl font-medium">{heading}</h2>
+				<ul class="mt-6 space-y-6">
+					{people.map(({ name, photo, details }) => (
+						<li class="flex items-start gap-4 sm:gap-6">
+							<Image
+								src={photo}
+								alt=""
+								width={112}
+								densities={[1, 1.5]}
+								class="h-auto w-20 shrink-0 sm:w-28"
+							/>
+							<div>
+								<h3 class="text-2xl font-medium">{name}</h3>
+								{details.map((detail) => (
+									<p class="mt-1">{detail}</p>
+								))}
+							</div>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+
+	<p class="mt-10">
+		We thank our 40+ Stanford graduate students who teach with us in the courses
+		we provide inside.
 	</p>
 </ContentPage>
