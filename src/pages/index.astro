@@ -4,19 +4,32 @@ import { SITE_BASE, SITE_TITLE } from '../consts'
 ---
 
 <BaseLayout>
-	<main class="app-container pt-32 pb-24 md:pt-44 md:pb-36">
-		<h1
-			class="max-w-4xl text-balance text-4xl font-normal tracking-tight sm:text-5xl md:text-7xl"
-		>
-			{SITE_TITLE}
-		</h1>
-		<p class="mt-6 max-w-xl text-xl leading-relaxed">
-			The Stanford Jail and Prison Education Program (SJPEP) is a volunteer-run,
-			interdisciplinary co-teaching education space linking current Stanford
-			graduate students with incarcerated community members in Bay Area jails
-			and prisons. We aim to create two-way learning and teaching educational
-			opportunities for folks inside in dynamic and decentralized classrooms.
-		</p>
-		<a class="btn-secondary" href={`${SITE_BASE}/about/`}>Learn more</a>
+	<main
+		class="app-container grid gap-7 pt-28 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,20rem)] lg:items-center lg:gap-12 lg:pt-44 lg:pb-36 xl:gap-20"
+	>
+		<div>
+			<h1
+				class="max-w-4xl text-balance text-4xl font-normal tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl"
+			>
+				{SITE_TITLE}
+			</h1>
+			<p class="mt-6 max-w-xl text-xl leading-relaxed">
+				The Stanford Jail and Prison Education Program (SJPEP) is a
+				volunteer-run, interdisciplinary co-teaching education space linking
+				current Stanford graduate students with incarcerated community members
+				in Bay Area jails and prisons. We aim to create two-way learning and
+				teaching educational opportunities for folks inside in dynamic and
+				decentralized classrooms.
+			</p>
+			<a class="btn-secondary" href={`${SITE_BASE}/about/`}>Learn more</a>
+		</div>
+		<img
+			class="order-first h-auto w-36 sm:w-44 lg:order-last lg:w-full"
+			src={`${SITE_BASE}/sjpep-logo.webp`}
+			width="640"
+			height="632"
+			alt=""
+			fetchpriority="high"
+		/>
 	</main>
 </BaseLayout>

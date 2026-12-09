@@ -1,17 +1,22 @@
 ---
-import { SITE_BASE, SITE_TITLE, WebsiteLinks } from '../consts'
+import { Icon } from 'astro-icon/components'
+import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_TITLE } from '../consts'
 ---
 
 <footer>
 	<div class="app-container border-t border-foreground/20 py-8">
-		<nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-3">
-			{
-				WebsiteLinks.map((link) => (
-					<a href={`${SITE_BASE}/${link.url}`}>{link.name}</a>
-				))
-			}
-			<a href={`${SITE_BASE}/rss.xml`}>RSS</a>
-		</nav>
+		<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+			<a class="underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
+				{CONTACT_EMAIL}
+			</a>
+			<a
+				class="inline-flex p-2 hover:text-primary"
+				href={INSTAGRAM_URL}
+				aria-label="SJPEP on Instagram"
+			>
+				<Icon name="mdi:instagram" size={24} aria-hidden="true" />
+			</a>
+		</div>
 		<p class="mt-5 text-sm">&copy; {new Date().getFullYear()} {SITE_TITLE}</p>
 	</div>
 </footer>
